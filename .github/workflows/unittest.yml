@@ -1,10 +1,8 @@
 name: Unittest
-
-on: push
 jobs:
   build:
     name: Build unittest
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
     - uses: actions/checkout@v4
     - name: Set up Python 3.8
@@ -22,18 +20,23 @@ jobs:
         python-version: '3.12'
         cache: pip
     - name: Install requirements
-      run: |
-        pip install -r requirements.txt
+      run: 'pip install -r requirements.txt
+
         pip uninstall -y nodriver
+
+        '
     - name: Run tests
       run: python -m etc.unittest
     - name: Save PR number
       env:
         PR_NUMBER: ${{ github.event.number }}
-      run: |
-        mkdir -p ./pr
+      run: 'mkdir -p ./pr
+
         echo $PR_NUMBER > ./pr/pr_number
+
+        '
     - uses: actions/upload-artifact@v4
       with:
         name: pr_number
         path: pr/
+'on': push
