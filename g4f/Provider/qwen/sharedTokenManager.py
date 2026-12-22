@@ -118,7 +118,7 @@ class SharedTokenManager(AuthFileMixin):
             stat = file_path.stat()
             file_mod_time = int(stat.st_mtime * 1000)
             if file_mod_time > self.memory_cache["file_mod_time"]:
-                await self.reloadCredentialsFromFile()
+                self.reloadCredentialsFromFile()
                 self.memory_cache["file_mod_time"] = file_mod_time
         except FileNotFoundError:
             self.memory_cache["file_mod_time"] = 0
