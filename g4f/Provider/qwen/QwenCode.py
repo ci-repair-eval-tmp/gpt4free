@@ -21,11 +21,9 @@ class QwenCode(OpenaiTemplate):
     @classmethod
     def get_models(cls, **kwargs):
         if cls.live == 0:
-            cls.client.shared_manager.checkAndReloadIfNeeded()
             creds = cls.client.shared_manager.getCurrentCredentials()
-            if creds:
-                cls.client.shared_manager.isTokenValid(creds)
-            cls.live += 1
+            if creds and cls.client.shared_manager.isTokenValid(creds):
+                cls.live += 1
         return cls.models
 
     @classmethod
